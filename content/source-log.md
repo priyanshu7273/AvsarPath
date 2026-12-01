@@ -21,6 +21,7 @@ How to use it:
 | 2026-12-01 | Same sites as 2026-11-27; CSBC read on the old site csbc.bihar.gov.in | 7 new items reported, updates to 2 of the 9 published listings |
 | 2026-12-01 | sidbi.in (added to the sources): careers page read; the detailed advertisement is under /head/, which sidbi.in's robots.txt disallows for all crawlers, so it was not opened | SIDBI Officers skipped until the user supplies the PDF |
 | 2026-12-01 | Drafted: upsc-advt-14-2026 (2 posts, 8), sbi-sco-rajbhasha-adhikari-2026-27-32 (21), bpsc-ageqd-advt-22-2026 (6), bpsc-associate-professor-advt-23-25-2026 (3 posts, 12); all re-read from the server and matched | CSE e-Summon and Agriculture syllabus events wait for the event-link release |
+| 2026-12-01 | Released the event-link change (release 8003c83, deploy 6b0f0080). Added to upsc-cse-2026: Admit card event, 01.12.2026, official, linked to the e-Summon notice; to bpsc-agriculture-advt-17-21-2026: Notice event, 27.11.2026, official, linked to the General Hindi & GK syllabus | Both re-read from the server and checked on the live pages |
 | 2026-12-01 | Not checked: joinindianarmy.nic.in (CAPTCHA), agnipathvayu.cdac.in (HTTP 503 again), employmentnews.gov.in (timed out again), rrbpatna.gov.in (TLS certificate not trusted), csbc-bih.bihar.gov.in (TLS certificate not trusted this time; the old CSBC site's latest notice is 17.10.2026 and may lag) | Try again next check |
 
 ## New recruitments reported
