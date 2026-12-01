@@ -115,6 +115,8 @@ export type AdminExamEvent = {
   title: string | null;
   eventDate: string | null;
   dateStatus: DateStatus;
+  /** Official notice for this event, if one was linked. */
+  sourceUrl: string | null;
 };
 
 export type AdminPost = {
@@ -172,7 +174,7 @@ const RECORD_SELECT = `
   tr:opportunity_translations ( locale, slug, title, description, qualification,
     eligibility, age_limit, application_fee, salary, selection_process,
     application_instructions, required_documents ),
-  events:exam_events ( id, event_type, title, event_date, date_status ),
+  events:exam_events ( id, event_type, title, event_date, date_status, source_url ),
   posts:opportunity_posts ( id, name, department, vacancies, pay_level, eligibility, age_limit, sort_order ),
   quals:opportunity_qualifications ( qualification_id )
 `;
@@ -233,6 +235,7 @@ export async function getOpportunityForAdmin(
       title: (e.title as string | null) ?? null,
       eventDate: (e.event_date as string | null) ?? null,
       dateStatus: e.date_status as DateStatus,
+      sourceUrl: (e.source_url as string | null) ?? null,
     })),
     posts: posts
       .map((p) => ({

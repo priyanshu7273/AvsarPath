@@ -250,6 +250,8 @@ export type ExamEvent = {
   title: string | null;
   eventDate: string | null;
   dateStatus: string;
+  /** Link to the official notice for this event, if any. */
+  sourceUrl: string | null;
 };
 
 export type OpportunityDetail = {

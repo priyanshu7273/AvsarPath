@@ -40,6 +40,19 @@ export function ExamEventsEditor({
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {formatDate(e.eventDate) ?? "No date"} · {DATE_STATUS_LABELS[e.dateStatus]}
+                  {e.sourceUrl ? (
+                    <>
+                      {" · "}
+                      <a
+                        href={e.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline"
+                      >
+                        Official notice
+                      </a>
+                    </>
+                  ) : null}
                 </p>
               </div>
               <form action={deleteExamEvent}>
@@ -78,6 +91,12 @@ export function ExamEventsEditor({
         <label className="block">
           <span className="mb-1 block text-xs font-medium text-muted-foreground">Label (optional)</span>
           <input name="event_title" type="text" placeholder="e.g. Preliminary examination" className={inputClass} />
+        </label>
+        <label className="block sm:col-span-2">
+          <span className="mb-1 block text-xs font-medium text-muted-foreground">
+            Link to the official notice (optional)
+          </span>
+          <input name="event_url" type="url" placeholder="https://…" className={inputClass} />
         </label>
         <label className="block">
           <span className="mb-1 block text-xs font-medium text-muted-foreground">Date status</span>

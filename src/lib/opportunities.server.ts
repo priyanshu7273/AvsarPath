@@ -108,7 +108,7 @@ const DETAIL_SELECT = `
     state:states ( name, code, slug ),
     quals:opportunity_qualifications ( qualification:qualifications ( slug, name, rank ) ),
     posts:opportunity_posts ( id, name, department, vacancies, pay_level, eligibility, age_limit, sort_order ),
-    events:exam_events ( event_type, title, event_date, date_status )
+    events:exam_events ( event_type, title, event_date, date_status, source_url )
   )
 `;
 
@@ -504,6 +504,7 @@ type RawDetailRow = {
       title: string | null;
       event_date: string | null;
       date_status: string;
+      source_url: string | null;
     }[];
   };
 };
@@ -586,6 +587,7 @@ export async function getOpportunityBySlug(
         title: e.title,
         eventDate: e.event_date,
         dateStatus: e.date_status,
+        sourceUrl: e.source_url,
       })),
     };
 }

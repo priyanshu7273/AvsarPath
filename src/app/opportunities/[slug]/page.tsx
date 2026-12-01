@@ -252,7 +252,19 @@ async function CachedArticleBody({ slug }: { slug: string }) {
             {keyEvents.map((event, i) => (
               <li key={i} className="flex flex-wrap justify-between gap-2 border-t border-border pt-2">
                 <span className="text-muted-foreground">
-                  {event.title || EVENT_TYPE_LABELS[event.eventType] || event.eventType}
+                  {usableUrl(event.sourceUrl) ? (
+                    <a
+                      href={usableUrl(event.sourceUrl) ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="text-primary hover:underline"
+                    >
+                      {event.title || EVENT_TYPE_LABELS[event.eventType] || event.eventType}
+                      <span className="sr-only"> (official notice, opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    event.title || EVENT_TYPE_LABELS[event.eventType] || event.eventType
+                  )}
                 </span>
                 <span className="text-foreground">{eventDateLabel(event)}</span>
               </li>

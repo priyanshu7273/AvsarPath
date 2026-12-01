@@ -347,6 +347,10 @@ export async function addExamEvent(formData: FormData): Promise<void> {
     ? (dateStatusRaw as DateStatus)
     : "tentative";
 
+  // Optional link to the official notice; only http(s) links are kept.
+  const link = str(formData, "event_url");
+  const sourceUrl = link && /^https?:\/\/\S+$/i.test(link) ? link : null;
+
   const sb = adminClient();
   await sb.from("exam_events").insert({
     opportunity_id: id,
@@ -354,6 +358,7 @@ export async function addExamEvent(formData: FormData): Promise<void> {
     title: str(formData, "event_title"),
     event_date: str(formData, "event_date"),
     date_status: dateStatus,
+    source_url: sourceUrl,
   });
 
   await writeAuditLog({ adminId: admin.id, opportunityId: id, action: "date_change" });
