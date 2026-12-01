@@ -19,6 +19,8 @@ How to use it:
 | 2026-11-27 | ssc.gov.in, upsc.gov.in, rrbapply.gov.in, ibps.in, sbi.bank.in (sbi.co.in redirects there), opportunities.rbi.org.in, joinindiannavy.gov.in, bpsc.bihar.gov.in, bssc.bihar.gov.in, csbc-bih.bihar.gov.in (csbc.bihar.gov.in links there), bpssc.bihar.gov.in, btsc.bihar.gov.in | 9 new recruitments reported, no updates to the 6 published listings |
 | 2026-11-27 | Not checked: joinindianarmy.nic.in (CAPTCHA before any page), agnipathvayu.cdac.in (HTTP 503), employmentnews.gov.in (connection timed out), rrbcdg.gov.in and rrbpatna.gov.in (TLS certificate not trusted), indianrailways.gov.in RRB page (HTTP 403) | Try again next check |
 | 2026-12-01 | Same sites as 2026-11-27; CSBC read on the old site csbc.bihar.gov.in | 7 new items reported, updates to 2 of the 9 published listings |
+| 2026-12-01 | sidbi.in (added to the sources): careers page read; the detailed advertisement is under /head/, which sidbi.in's robots.txt disallows for all crawlers, so it was not opened | SIDBI Officers skipped until the user supplies the PDF |
+| 2026-12-01 | Drafted: upsc-advt-14-2026 (2 posts, 8), sbi-sco-rajbhasha-adhikari-2026-27-32 (21), bpsc-ageqd-advt-22-2026 (6), bpsc-associate-professor-advt-23-25-2026 (3 posts, 12); all re-read from the server and matched | CSE e-Summon and Agriculture syllabus events wait for the event-link release |
 | 2026-12-01 | Not checked: joinindianarmy.nic.in (CAPTCHA), agnipathvayu.cdac.in (HTTP 503 again), employmentnews.gov.in (timed out again), rrbpatna.gov.in (TLS certificate not trusted), csbc-bih.bihar.gov.in (TLS certificate not trusted this time; the old CSBC site's latest notice is 17.10.2026 and may lag) | Try again next check |
 
 ## New recruitments reported
