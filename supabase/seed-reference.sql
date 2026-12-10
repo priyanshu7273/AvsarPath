@@ -18,7 +18,8 @@ insert into public.categories (id, name, slug, sort_order) values
   ('11111111-1111-1111-1111-111111110005', 'Defence',          'defence',        5),
   ('11111111-1111-1111-1111-111111110006', 'State PSC (BPSC)', 'state-psc',      6),
   ('11111111-1111-1111-1111-111111110007', 'Entrance Exams',   'entrance-exams', 7),
-  ('11111111-1111-1111-1111-111111110008', 'Scholarships',     'scholarships',   8)
+  ('11111111-1111-1111-1111-111111110008', 'Scholarships',     'scholarships',   8),
+  ('11111111-1111-1111-1111-111111110009', 'PSU',              'psu',            9)
 on conflict (slug) do nothing;
 
 insert into public.states (id, name, code, slug) values
@@ -32,7 +33,10 @@ insert into public.organisations (id, name, slug, website) values
   ('22222222-2222-2222-2222-222222220004', 'Railway Recruitment Board',        'rrb',  'https://www.rrbcdg.gov.in/'),
   ('22222222-2222-2222-2222-222222220005', 'Bihar Public Service Commission',  'bpsc', 'https://bpsc.bihar.gov.in/'),
   ('22222222-2222-2222-2222-222222220006', 'State Bank of India',              'sbi',  'https://sbi.co.in/'),
-  ('22222222-2222-2222-2222-222222220007', 'Reserve Bank of India',            'rbi',  'https://rbi.org.in/')
+  ('22222222-2222-2222-2222-222222220007', 'Reserve Bank of India',            'rbi',  'https://rbi.org.in/'),
+  ('22222222-2222-2222-2222-222222220008', 'Bharat Heavy Electricals Limited', 'bhel', 'https://www.bhel.com/'),
+  ('22222222-2222-2222-2222-222222220009', 'Bharat Electronics Limited',       'bel',  'https://bel-india.in/'),
+  ('22222222-2222-2222-2222-222222220010', 'NHPC Limited',                     'nhpc', 'https://www.nhpcindia.com/')
 on conflict (slug) do nothing;
 
 insert into public.qualifications (id, name, slug, rank, sort_order) values
