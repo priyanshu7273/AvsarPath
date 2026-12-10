@@ -153,11 +153,14 @@ export function OpportunityForm({
   options,
   defaults,
   submitLabel,
+  isPublished = false,
 }: {
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
   options: OpportunityFormOptions;
   defaults: OpportunityFormDefaults;
   submitLabel: string;
+  /** Saving never changes publication; the hint says what a save does. */
+  isPublished?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, {} as FormState);
   const errorId = useId();
@@ -396,7 +399,9 @@ export function OpportunityForm({
           {pending ? "Saving…" : submitLabel}
         </button>
         <span className="text-xs text-muted-foreground">
-          Saving keeps this as a draft — publish it from the edit page.
+          {isPublished
+            ? "Changes appear on the live site straight away."
+            : "Saving keeps this as a draft — publish it from the edit page."}
         </span>
       </div>
     </form>

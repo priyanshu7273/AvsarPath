@@ -117,6 +117,7 @@ async function EditContent({
         options={options}
         defaults={toDefaults(record)}
         submitLabel="Save changes"
+        isPublished={record.isPublished}
       />
 
       <PostsEditor opportunityId={record.id} posts={record.posts} />
