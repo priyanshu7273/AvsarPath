@@ -111,6 +111,8 @@ function parseOpportunity(formData: FormData): ParsedOpportunity | { error: stri
     application_url: str(formData, "application_url"),
     source_url: str(formData, "source_url"),
     source_name: str(formData, "source_name"),
+    // Unticked checkboxes send nothing, so absent = false (the form always shows it).
+    is_technical: formData.get("is_technical") === "on",
   };
 
   const translation = {

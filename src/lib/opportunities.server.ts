@@ -289,6 +289,7 @@ export async function getOpportunities(
     if (filters.state === CENTRAL_STATE) q = q.is("state_id", null);
     else if (stateId) q = q.eq("state_id", stateId);
     if (filters.type) q = q.eq("opportunity_type", filters.type);
+    if (filters.field === "technical") q = q.eq("is_technical", true);
     if (statuses) q = q.or(effectiveStatusFilter(statuses, today));
     for (const ids of idConstraints) q = q.in("id", ids);
     return q;

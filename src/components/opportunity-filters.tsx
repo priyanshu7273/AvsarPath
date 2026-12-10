@@ -5,6 +5,7 @@ import { useLayoutEffect, useState } from "react";
 
 import {
   CENTRAL_STATE,
+  FIELD_LABELS,
   OPPORTUNITY_STATUSES,
   OPPORTUNITY_TYPES,
   STATUS_FILTER_LABELS,
@@ -258,20 +259,33 @@ export function OpportunityFilters({ options, current, total, hiddenClosed }: Pr
           ) : null}
         </p>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="f-sort" className="text-xs font-medium text-muted-foreground">
-            Sort
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {/* A label alongside the category, so a checkbox rather than a 7th select. */}
+          <label className="inline-flex items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              className="h-4 w-4 accent-[var(--color-primary)]"
+              checked={current.field === "technical"}
+              onChange={(e) => go({ field: e.target.checked ? "technical" : undefined })}
+            />
+            {FIELD_LABELS.technical} only
           </label>
-          <select
-            id="f-sort"
-            className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-foreground outline-none focus-visible:border-primary"
-            value={current.sort}
-            onChange={(e) => go({ sort: e.target.value as OpportunitySort })}
-          >
-            {current.q ? <option value="relevance">Best match</option> : null}
-            <option value="newest">Newest first</option>
-            <option value="deadline">Closing soonest</option>
-          </select>
+
+          <div className="flex items-center gap-2">
+            <label htmlFor="f-sort" className="text-xs font-medium text-muted-foreground">
+              Sort
+            </label>
+            <select
+              id="f-sort"
+              className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-foreground outline-none focus-visible:border-primary"
+              value={current.sort}
+              onChange={(e) => go({ sort: e.target.value as OpportunitySort })}
+            >
+              {current.q ? <option value="relevance">Best match</option> : null}
+              <option value="newest">Newest first</option>
+              <option value="deadline">Closing soonest</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>

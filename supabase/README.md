@@ -7,6 +7,7 @@ supabase/
   migrations/0001_initial_schema.sql   # tables, enums, indexes, triggers, RLS
   migrations/0002_opportunity_posts.sql
   migrations/0003_content_ingestion.sql
+  migrations/0004_technical_label.sql   # is_technical label on opportunities
   seed-reference.sql                   # REAL reference data — every environment, incl. production
   seed-demo.sql                        # [DEMO] opportunities — development databases ONLY
 ```
@@ -47,8 +48,9 @@ Run each file as its own query, **in order**:
 1. `migrations/0001_initial_schema.sql`
 2. `migrations/0002_opportunity_posts.sql`
 3. `migrations/0003_content_ingestion.sql`
-4. `seed-reference.sql`
-5. **Dev only:** `seed-demo.sql`. **Never on production.**
+4. `migrations/0004_technical_label.sql`
+5. `seed-reference.sql`
+6. **Dev only:** `seed-demo.sql`. **Never on production.**
 
 Check that RLS is on for every public table (all rows should say `true`):
 

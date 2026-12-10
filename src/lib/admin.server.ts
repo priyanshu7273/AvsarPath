@@ -148,6 +148,8 @@ export type AdminOpportunityRecord = {
   applicationUrl: string | null;
   sourceUrl: string | null;
   sourceName: string | null;
+  /** The "Technical" label, shown alongside the category. */
+  isTechnical: boolean;
   // English translation
   slug: string;
   title: string;
@@ -170,7 +172,7 @@ const RECORD_SELECT = `
   id, organisation_id, category_id, state_id, opportunity_type, opportunity_status,
   verification_status, is_published, vacancies, application_start_date,
   application_end_date, publication_date, notification_url, application_url,
-  source_url, source_name,
+  source_url, source_name, is_technical,
   tr:opportunity_translations ( locale, slug, title, description, qualification,
     eligibility, age_limit, application_fee, salary, selection_process,
     application_instructions, required_documents ),
@@ -228,6 +230,7 @@ export async function getOpportunityForAdmin(
     selectionProcess: (en.selection_process as string | null) ?? null,
     applicationInstructions: (en.application_instructions as string | null) ?? null,
     requiredDocuments: (en.required_documents as string | null) ?? null,
+    isTechnical: (row.is_technical as boolean | null) ?? false,
     qualificationIds: quals.map((q) => q.qualification_id),
     events: events.map((e) => ({
       id: e.id as string,

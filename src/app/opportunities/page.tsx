@@ -8,6 +8,8 @@ import { OpportunityFilters } from "@/components/opportunity-filters";
 import { Pagination } from "@/components/pagination";
 import { isSupabaseConfigured } from "@/lib/env";
 import {
+  FIELD_DESCRIPTIONS,
+  FIELD_LABELS,
   opportunitiesHref,
   parseOpportunityFilters,
   type OpportunityFilters as OpportunityFilterSet,
@@ -75,6 +77,15 @@ async function ResultsList({
 
   return (
     <div className="space-y-6">
+      {filters.field ? (
+        <section aria-labelledby="field-heading">
+          <h2 id="field-heading" className="text-lg font-semibold text-foreground">
+            {FIELD_LABELS[filters.field]}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{FIELD_DESCRIPTIONS[filters.field]}</p>
+        </section>
+      ) : null}
+
       {/* Keyed by the URL's filters: a new URL always starts the form from it,
           never from state kept over from an earlier visit. */}
       <OpportunityFilters

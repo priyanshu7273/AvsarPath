@@ -54,6 +54,15 @@ export const categories: { label: string; slug: string }[] = [
   { label: "State PSC (BPSC)", slug: "state-psc" },
 ];
 
+/**
+ * Homepage tiles for job fields: labels a listing has alongside its category
+ * (not categories themselves), so they link to `?field=` rather than
+ * `?category=`.
+ */
+export const fieldTiles: { label: string; href: string }[] = [
+  { label: "Technical jobs", href: "/opportunities?field=technical" },
+];
+
 /** Qualification levels for the eligibility/discovery entry points. */
 export const qualifications: { label: string; slug: string }[] = [
   { label: "10th Pass", slug: "10th" },

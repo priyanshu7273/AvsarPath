@@ -53,6 +53,8 @@ export type OpportunityFormDefaults = {
   application_instructions: string;
   required_documents: string;
   qualificationIds: string[];
+  /** The "Technical" label (JE/AE/technician/ALP/ITI/diploma/engineering posts). */
+  isTechnical: boolean;
 };
 
 export const BLANK_DEFAULTS: OpportunityFormDefaults = {
@@ -82,6 +84,7 @@ export const BLANK_DEFAULTS: OpportunityFormDefaults = {
   application_instructions: "",
   required_documents: "",
   qualificationIds: [],
+  isTechnical: false,
 };
 
 const inputClass =
@@ -364,6 +367,24 @@ export function OpportunityForm({
             </label>
           ))}
         </div>
+      </section>
+
+      {/* Technical label: shown alongside the category, not instead of it */}
+      <section className="space-y-3">
+        <h2 className="text-sm font-semibold text-foreground">Label</h2>
+        <label className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-foreground">
+          <input
+            type="checkbox"
+            name="is_technical"
+            defaultChecked={defaults.isTechnical}
+            className="h-4 w-4 accent-[var(--color-primary)]"
+          />
+          Technical
+        </label>
+        <p className="text-xs text-muted-foreground">
+          JE, AE, technician, ALP, ITI / diploma / engineering posts. Shows under Technical jobs
+          as well as its category.
+        </p>
       </section>
 
       <div className="flex items-center gap-3">

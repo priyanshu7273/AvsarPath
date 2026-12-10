@@ -154,6 +154,25 @@ export function defaultSort(q: string | undefined): OpportunitySort {
   return q ? "relevance" : "newest";
 }
 
+/**
+ * Job fields: labels a listing carries alongside its category (categories are by
+ * recruiting body, so an RRB JE notice stays under Railways and is also
+ * Technical). Only "technical" exists today; it maps to
+ * `opportunities.is_technical`. The URL uses `?field=technical`.
+ */
+export const JOB_FIELDS = ["technical"] as const;
+export type JobField = (typeof JOB_FIELDS)[number];
+
+export const FIELD_LABELS: Record<JobField, string> = {
+  technical: "Technical jobs",
+};
+
+/** One line on what each field covers, shown above its filtered results. */
+export const FIELD_DESCRIPTIONS: Record<JobField, string> = {
+  technical:
+    "JE, AE, technician, ALP and other ITI, diploma or engineering posts, from every recruiting body.",
+};
+
 export type OpportunityFilters = {
   q?: string;
   qualification?: string; // qualification slug
@@ -161,6 +180,7 @@ export type OpportunityFilters = {
   state?: string; // state slug, or the sentinel "central"
   department?: string; // organisation slug
   type?: OpportunityType;
+  field?: JobField;
   status?: StatusFilter;
   sort: OpportunitySort;
   page: number;
@@ -349,6 +369,7 @@ export function parseOpportunityFilters(
 ): OpportunityFilters {
   const q = firstValue(searchParams.q);
   const type = firstValue(searchParams.type);
+  const field = firstValue(searchParams.field);
   const status = firstValue(searchParams.status);
   const sort = firstValue(searchParams.sort);
   const page = Number.parseInt(firstValue(searchParams.page) ?? "1", 10);
@@ -362,6 +383,7 @@ export function parseOpportunityFilters(
     type: (OPPORTUNITY_TYPES as readonly string[]).includes(type ?? "")
       ? (type as OpportunityType)
       : undefined,
+    field: (JOB_FIELDS as readonly string[]).includes(field ?? "") ? (field as JobField) : undefined,
     status: parseStatus(status, q),
     sort: parseSort(sort, q),
     page: Number.isFinite(page) && page > 0 ? page : 1,
@@ -377,6 +399,7 @@ export function opportunitiesHref(filters: Partial<OpportunityFilters>): string 
   if (filters.state) params.set("state", filters.state);
   if (filters.department) params.set("department", filters.department);
   if (filters.type) params.set("type", filters.type);
+  if (filters.field) params.set("field", filters.field);
   // Only a non-default status goes in the URL (browse: open & upcoming; search: all).
   if (filters.status && filters.status !== defaultStatus(filters.q)) {
     params.set("status", filters.status);
@@ -499,6 +522,7 @@ export function hasActiveFilters(filters: OpportunityFilters): boolean {
       filters.state ||
       filters.department ||
       filters.type ||
+      filters.field ||
       (filters.status && filters.status !== defaultStatus(filters.q)),
   );
 }

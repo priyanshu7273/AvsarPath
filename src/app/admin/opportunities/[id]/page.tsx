@@ -53,6 +53,7 @@ function toDefaults(r: AdminOpportunityRecord): OpportunityFormDefaults {
     application_instructions: s(r.applicationInstructions),
     required_documents: s(r.requiredDocuments),
     qualificationIds: r.qualificationIds,
+    isTechnical: r.isTechnical,
   };
 }
 

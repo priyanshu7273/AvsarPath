@@ -16,7 +16,7 @@ import {
   getUpcomingDeadlines,
   requestToday,
 } from "@/lib/opportunities.server";
-import { categories, qualifications, regions, site } from "@/lib/site";
+import { categories, fieldTiles, qualifications, regions, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -71,7 +71,7 @@ export default function Home() {
         {/* Popular categories */}
         <Section
           title="Popular categories"
-          description="Browse opportunities by recruiting body and type."
+          description="Browse by recruiting body, or by kind of job."
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {categories.map((c) => (
@@ -82,6 +82,17 @@ export default function Home() {
                 className="rounded-lg border border-border bg-card p-4 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 {c.label}
+              </Link>
+            ))}
+            {/* Job fields are labels alongside a category, not categories. */}
+            {fieldTiles.map((f) => (
+              <Link
+                key={f.href}
+                href={f.href}
+                prefetch={false}
+                className="rounded-lg border border-border bg-card p-4 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {f.label}
               </Link>
             ))}
           </div>
