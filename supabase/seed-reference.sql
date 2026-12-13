@@ -36,7 +36,8 @@ insert into public.organisations (id, name, slug, website) values
   ('22222222-2222-2222-2222-222222220007', 'Reserve Bank of India',            'rbi',  'https://rbi.org.in/'),
   ('22222222-2222-2222-2222-222222220008', 'Bharat Heavy Electricals Limited', 'bhel', 'https://www.bhel.com/'),
   ('22222222-2222-2222-2222-222222220009', 'Bharat Electronics Limited',       'bel',  'https://bel-india.in/'),
-  ('22222222-2222-2222-2222-222222220010', 'NHPC Limited',                     'nhpc', 'https://www.nhpcindia.com/')
+  ('22222222-2222-2222-2222-222222220010', 'NHPC Limited',                     'nhpc', 'https://www.nhpcindia.com/'),
+  ('22222222-2222-2222-2222-222222220011', 'Deendayal Port Authority',         'dpa',  'https://www.deendayalport.gov.in/')
 on conflict (slug) do nothing;
 
 insert into public.qualifications (id, name, slug, rank, sort_order) values
