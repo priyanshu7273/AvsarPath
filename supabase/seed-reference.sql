@@ -19,7 +19,8 @@ insert into public.categories (id, name, slug, sort_order) values
   ('11111111-1111-1111-1111-111111110006', 'State PSC (BPSC)', 'state-psc',      6),
   ('11111111-1111-1111-1111-111111110007', 'Entrance Exams',   'entrance-exams', 7),
   ('11111111-1111-1111-1111-111111110008', 'Scholarships',     'scholarships',   8),
-  ('11111111-1111-1111-1111-111111110009', 'PSU',              'psu',            9)
+  ('11111111-1111-1111-1111-111111110009', 'PSU',              'psu',            9),
+  ('11111111-1111-1111-1111-111111110010', 'Central Govt Departments', 'central-govt', 10)
 on conflict (slug) do nothing;
 
 insert into public.states (id, name, code, slug) values
@@ -37,7 +38,10 @@ insert into public.organisations (id, name, slug, website) values
   ('22222222-2222-2222-2222-222222220008', 'Bharat Heavy Electricals Limited', 'bhel', 'https://www.bhel.com/'),
   ('22222222-2222-2222-2222-222222220009', 'Bharat Electronics Limited',       'bel',  'https://bel-india.in/'),
   ('22222222-2222-2222-2222-222222220010', 'NHPC Limited',                     'nhpc', 'https://www.nhpcindia.com/'),
-  ('22222222-2222-2222-2222-222222220011', 'Deendayal Port Authority',         'dpa',  'https://www.deendayalport.gov.in/')
+  ('22222222-2222-2222-2222-222222220011', 'Deendayal Port Authority',         'dpa',  'https://www.deendayalport.gov.in/'),
+  ('22222222-2222-2222-2222-222222220012', 'Bhabha Atomic Research Centre',    'barc', 'https://barc.gov.in/'),
+  ('22222222-2222-2222-2222-222222220013', 'Andaman Lakshadweep Harbour Works', 'alhw', null),
+  ('22222222-2222-2222-2222-222222220014', 'Indian Navy',                      'indian-navy', 'https://www.indiannavy.gov.in/')
 on conflict (slug) do nothing;
 
 insert into public.qualifications (id, name, slug, rank, sort_order) values
