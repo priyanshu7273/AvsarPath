@@ -42,7 +42,8 @@ insert into public.organisations (id, name, slug, website) values
   ('22222222-2222-2222-2222-222222220012', 'Bhabha Atomic Research Centre',    'barc', 'https://barc.gov.in/'),
   ('22222222-2222-2222-2222-222222220013', 'Andaman Lakshadweep Harbour Works', 'alhw', null),
   ('22222222-2222-2222-2222-222222220014', 'Indian Navy',                      'indian-navy', 'https://www.indiannavy.gov.in/'),
-  ('22222222-2222-2222-2222-222222220015', 'National Bank for Agriculture and Rural Development', 'nabard', 'https://www.nabard.org/')
+  ('22222222-2222-2222-2222-222222220015', 'National Bank for Agriculture and Rural Development', 'nabard', 'https://www.nabard.org/'),
+  ('22222222-2222-2222-2222-222222220016', 'Rashtriya Chemicals and Fertilizers', 'rcf', 'https://www.rcfltd.com/')
 on conflict (slug) do nothing;
 
 insert into public.qualifications (id, name, slug, rank, sort_order) values
